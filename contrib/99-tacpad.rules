@@ -1,0 +1,5 @@
+# Start TacPad automatically when the ASUP1411 (093A:200B) touchpad is present.
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", SUBSYSTEMS=="input", ATTRS{id/bustype}=="0018", ATTRS{id/vendor}=="093a", ATTRS{id/product}=="200b", ATTRS{name}=="* Touchpad", TAG+="systemd", ENV{SYSTEMD_WANTS}+="tacpad.service"
+
+# Grant TacPad access to the ASUP1411 vendor HID interface for indicator control.
+ACTION=="add|change", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", SUBSYSTEMS=="hid", KERNELS=="0018:093A:200B.*", GROUP="tacpad", MODE="0660"
